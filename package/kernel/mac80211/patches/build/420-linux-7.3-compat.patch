@@ -5,6 +5,9 @@ Subject: [PATCH] mac80211: backports Linux 7.3 compatibility fixes
    constants rather than preprocessor macros.
 2. Include <linux/hex.h> for mac_pton() and return const struct ns_common *
    from wiphy_namespace() on Linux >= 6.19 / 7.x.
+3. Pass dev_net(dev) to wireless_nlevent_flush() on Linux >= 7.3.7, where
+   include/net/iw_handler.h changed wireless_nlevent_flush() to take a
+   struct net * argument.
 
 --- a/backport-include/linux/net.h
 +++ b/backport-include/linux/net.h
@@ -22,9 +25,23 @@ Subject: [PATCH] mac80211: backports Linux 7.3 compatibility fixes
 +#endif
  
  #endif /* __BACKPORT_LINUX_NET_H */
+--- a/net/wireless/core.c
++++ b/net/wireless/core.c
+@@ -1776,7 +1776,11 @@ static int cfg80211_netdev_notifier_call
+ 		return NOTIFY_DONE;
+ 	}
+ 
++#if LINUX_VERSION_IS_GEQ(7,3,7)
++	wireless_nlevent_flush(dev_net(dev));
++#else
+ 	wireless_nlevent_flush();
++#endif
+ 
+ 	return NOTIFY_OK;
+ }
 --- a/net/wireless/sysfs.c
 +++ b/net/wireless/sysfs.c
-@@ -10,6 +10,9 @@
+@@ -11,6 +11,9 @@
  #include <linux/device.h>
  #include <linux/module.h>
  #include <linux/netdevice.h>
@@ -34,7 +51,7 @@ Subject: [PATCH] mac80211: backports Linux 7.3 compatibility fixes
  #include <linux/nl80211.h>
  #include <linux/rtnetlink.h>
  #include <net/cfg80211.h>
-@@ -174,12 +177,21 @@ static SIMPLE_DEV_PM_OPS(wiphy_pm_ops, w
+@@ -154,12 +157,21 @@ static SIMPLE_DEV_PM_OPS(wiphy_pm_ops, w
  #define WIPHY_PM_OPS NULL
  #endif
  
@@ -58,7 +75,7 @@ Subject: [PATCH] mac80211: backports Linux 7.3 compatibility fixes
  	.name = "ieee80211",
 --- a/net/mac80211/debugfs_netdev.c
 +++ b/net/mac80211/debugfs_netdev.c
-@@ -8,6 +8,9 @@
+@@ -7,6 +7,9 @@
  
  #include <linux/kernel.h>
  #include <linux/device.h>
