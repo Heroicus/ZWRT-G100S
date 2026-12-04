@@ -6,7 +6,10 @@
 
 所有机型均遵循标准 ImmortalWrt 目录与构建规范，无需额外脚本或自定义 `defconfig`，直接通过 `make menuconfig` 选择机型即可编译产出可刷写固件。
 
-> **仓库定位说明**：本仓库（`Heroicus/ZWRT-G100S`）直接基于上游 [`fxfall/ZWRT`](https://github.com/fxfall/ZWRT) 的 `master` 主线，保持 **ImmortalWrt 官方稳定软件源** 零改动，仅以最小独立硬件补丁集增补 **中兴 ZXEN G100S-17N3 / G100P-17N3**（ZX279133 + MT7993 Wi-Fi 7 + ZX279201 2.5G 桥接）板级支持，方便直接编译纯净版或向其他分支（如 FanchmWrt / 上游 ZWRT）按提交 `cherry-pick` 复用。如需集成 iStoreOS 生态的源码分支，可参考 [`Heroicus/ZWRT-G100S-17N3`](https://github.com/Heroicus/ZWRT-G100S-17N3)（当前两个仓库均仅提供开源源码，请按文档指南自行编译）。
+> **仓库定位说明**：本仓库（`Heroicus/ZWRT-G100S`）直接基于上游 [`fxfall/ZWRT`](https://github.com/fxfall/ZWRT) 的 `master` 主线，保持 **ImmortalWrt 官方稳定软件源** 零改动，仅以最小独立硬件补丁集增补 **中兴 ZXEN G100S-17N3 / G100P-17N3**（ZX279133 + MT7993 Wi-Fi 7 + ZX279201 2.5G 桥接）板级支持，方便直接编译纯净版或向其他分支（如 FanchmWrt / 上游 ZWRT）按提交 `cherry-pick` 复用。
+>
+> - 📦 **纯净版 `v1.0.0` 预编译固件下载**：👉 **[Releases / v1.0.0](https://github.com/Heroicus/ZWRT-G100S/releases/tag/v1.0.0)**
+> - 🛍️ **iStoreOS 25.12.6 一站式预编译版（含商店、免拆机过渡包与签名 `kmod` 源）**：👉 **[Heroicus/ZWRT-G100S-17N3 · Releases / v1.0.0](https://github.com/Heroicus/ZWRT-G100S-17N3/releases/tag/v1.0.0)**
 
 ---
 
